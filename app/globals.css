@@ -1,0 +1,48 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Core palette — premium, restrained */
+  --ink:        #08080d;
+  --ink-deep:   #050508;
+  --surface:    #0f0f16;
+  --gold:       #c9a96e;
+  --gold-dim:   rgba(201,169,110,0.35);
+  --gold-ghost: rgba(201,169,110,0.07);
+  --ice:        #f0eeea;
+  --ice-dim:    rgba(240,238,234,0.45);
+  --ice-ghost:  rgba(240,238,234,0.06);
+
+  /* Typography roles */
+  --font-identity: 'Cormorant Garamond', Georgia, serif;  /* SBM — the name */
+  --font-label:    'Rajdhani', sans-serif;                 /* DJ, UI, metadata */
+
+  /* Spacing rhythm */
+  --gap-xs: 0.25rem;
+  --gap-sm: 0.5rem;
+  --gap-md: 1rem;
+  --gap-lg: 2rem;
+  --gap-xl: 4rem;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--ice);
+  font-family: var(--font-label);
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar { display: none; }
