@@ -1,0 +1,347 @@
+.container {
+  height: 100vh;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  flex-wrap: wrap;
+}
+
+.uploadButton {
+  background: #fff;
+  color: #000;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  border: none;
+}
+
+.uploadButton:hover {
+  opacity: 0.8;
+}
+
+.fileInput {
+  display: none;
+}
+
+.playButton {
+  background: #fff;
+  color: #000;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  border: none;
+}
+
+.playButton:hover {
+  opacity: 0.8;
+}
+
+.modeSelector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.colorSelector {
+  display: flex;
+  gap: 0.5rem;
+  border-left: 1px solid #333;
+  padding-left: 1rem;
+}
+
+.colorButton {
+  background: transparent;
+  color: #999;
+  border: 1px solid #333;
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.colorButton:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+.colorButton.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.modeButton {
+  background: transparent;
+  color: #999;
+  border: 1px solid #333;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.modeButton:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+.modeButton.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.playbackControls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  margin-left: auto;
+}
+
+.seekBar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #333;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.seekBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.seekBar::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  border: none;
+}
+
+.volumeBar {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: #333;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.volumeBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.volumeBar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  border: none;
+}
+
+.timeDisplay {
+  color: #999;
+  font-size: 0.85rem;
+  min-width: 40px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.visualizerContainer {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #000;
+  cursor: grab;
+  position: relative;
+}
+
+.visualizerContainer:active {
+  cursor: grabbing;
+}
+
+.visualizerContainer canvas {
+  cursor: inherit !important;
+}
+
+.controlHints {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #666;
+  pointer-events: none;
+  user-select: none;
+}
+
+.controlHints span {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+}
+
+.gridSelector {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  padding: 2rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.gridSelector h2 {
+  color: #fff;
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+}
+
+.gridSelectorOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+  flex: 1;
+  overflow: auto;
+  margin-bottom: 1.5rem;
+}
+
+.gridSelectorItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #333;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.gridSelectorItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #666;
+}
+
+.gridSelectorItem input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.gridSelectorItem span {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.gridSelectorActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.gridSelectorActions button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.gridSelectorActions button:hover {
+  opacity: 0.8;
+}
+
+.gridContainer {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 1px;
+  background: #1a1a1a;
+  overflow: auto;
+}
+
+.gridItem {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.gridLabel {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  font-size: 0.75rem;
+  color: #999;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modeSelector {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .playbackControls {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .seekBar {
+    min-width: unset;
+  }
+}
